@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#070b16" />
+    <meta
+      name="description"
+      content="Aether Dominion — build a space empire, raid pirate bases, and command fleets in real time."
+    />
+    <title>Aether Dominion</title>
+    <meta property="og:title" content="Aether Dominion" />
+    <meta property="og:image" content="./og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        var zh = false;
+        try {
+          var raw = localStorage.getItem("aether-dominion-v1");
+          if (raw) {
+            var data = JSON.parse(raw);
+            if (data && (data.lang === "zh" || data.lang === "en")) zh = data.lang === "zh";
+            else zh = String(navigator.language || "").toLowerCase().indexOf("zh") === 0;
+          } else {
+            var list = [navigator.language].concat(navigator.languages || []);
+            zh = list.some(function (part) {
+              return String(part || "").toLowerCase().indexOf("zh") === 0;
+            });
+          }
+        } catch (e) {
+          zh = String(navigator.language || "").toLowerCase().indexOf("zh") === 0;
+        }
+        document.documentElement.lang = zh ? "zh-CN" : "en";
+        document.title = zh ? "以太霸权" : "Aether Dominion";
+        window.__AD_BOOT = zh ? "舰队集结中…" : "Raising the fleet…";
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-BZdCKZKh.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style-CW6CBcvQ.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="boot">
+        <div class="boot-mark"></div>
+        <div id="boot-text">Raising the fleet…</div>
+      </div>
+    </div>
+    <script>
+      var bootText = document.getElementById("boot-text");
+      if (bootText && window.__AD_BOOT) bootText.textContent = window.__AD_BOOT;
+    </script>
+  </body>
+</html>
